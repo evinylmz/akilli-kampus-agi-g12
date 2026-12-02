@@ -1,0 +1,20 @@
+﻿# Gizli anahtarlar, sertifikalar ve parolalar
+.env
+*.key
+*.pem
+*.crt
+config/mosquitto/passwd
+
+# Python & IDE
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+
+# Buyuk dosyalar ve gecici ciktilar
+*.vdi
+*.vmdk
+*.ova
+*.tar
+*.zip
+.DS_Store
