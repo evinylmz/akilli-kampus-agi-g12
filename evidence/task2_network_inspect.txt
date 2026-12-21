@@ -1,0 +1,214 @@
+[
+    {
+        "Name": "g12_users",
+        "Id": "d9b86a22d2e9a33be70c1d1acb9185eea4bb739eb65b697d356b3d0cabb302b6",
+        "Created": "2026-12-21T19:23:05.020563244+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.77.10.0/24",
+                    "Gateway": "10.77.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "a80aca0171a1a6b77e5dcb9f5fb68e8aba63f8cc3ef7ec12b65fa074e8729f0c",
+            "com.docker.compose.network": "users",
+            "com.docker.compose.project": "akilli-kampus-g12",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "0d2a0479d092613e00cd242acf13cc06df64d1349a6586c2ecff5e5ed7f647f5": {
+                "Name": "g12-client1",
+                "EndpointID": "de9d09ee099f59d18ca374ec78c6eed02b0dce733f36e71bc9a876bb7b28a811",
+                "MacAddress": "46:c7:71:29:ce:02",
+                "IPv4Address": "10.77.10.11/24",
+                "IPv6Address": ""
+            },
+            "8d39701c742e9c352cdf031b760669b74949bec211f941375584c3ac13af8a2d": {
+                "Name": "g12-proxy",
+                "EndpointID": "99dfb7a4131260951f779494244f49f9d89b7c68dcf85aa93de9b036c941e461",
+                "MacAddress": "96:55:6c:df:b8:5c",
+                "IPv4Address": "10.77.10.10/24",
+                "IPv6Address": ""
+            },
+            "be9bfab359895500c253279688c3c4999b1f3f645bb1d71683cd114b056b92de": {
+                "Name": "g12-client2",
+                "EndpointID": "54117becb2864cca4e73b1ec800a436fb2c1458acec51e7973e9ed880752d716",
+                "MacAddress": "2a:17:f2:7a:ec:25",
+                "IPv4Address": "10.77.10.12/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.10.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "g12_devices",
+        "Id": "d89b762c2cda994d06e69a9a9374f2a84cf3f3412abaf927736c5ce7f3b1228a",
+        "Created": "2026-12-21T19:23:05.020715968+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.77.20.0/24",
+                    "Gateway": "10.77.20.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "c6ef4a95fdeafbb5c6da0a212c0db6f1d06db488a0c364645fd81e0a227aebcd",
+            "com.docker.compose.network": "devices",
+            "com.docker.compose.project": "akilli-kampus-g12",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "0daeebe4d5495c5de6ae77f26f908395e602e81bfdf400bde4bd9229ad49e85c": {
+                "Name": "g12-sensor1",
+                "EndpointID": "feec76b3ee5565ed5be01bbec723e960e2812205118ccca8f3eb7c203f9491da",
+                "MacAddress": "8a:c0:c9:e7:90:10",
+                "IPv4Address": "10.77.20.11/24",
+                "IPv6Address": ""
+            },
+            "29ed9086606d2a39e276ed6b3b8e1139c7b7e32abf3d3a59976170a33122be6d": {
+                "Name": "g12-broker",
+                "EndpointID": "90211a6ebe46691364e2e78decc2fbfcea59a826a4e6c814bbf621fc18bd4cfb",
+                "MacAddress": "d2:66:aa:3f:db:a1",
+                "IPv4Address": "10.77.20.10/24",
+                "IPv6Address": ""
+            },
+            "40e51b8066fcd45eadb854829f76e11d908e545dcc718249ab3f045896645c3b": {
+                "Name": "g12-sensor2",
+                "EndpointID": "a8a08516e018db6a3c8be027fa3692f97a16e4990c4fa1851d6dbcc6ede60155",
+                "MacAddress": "1e:97:8b:f7:2e:2e",
+                "IPv4Address": "10.77.20.12/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.20.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "g12_backend",
+        "Id": "260d3c04e3c20030c4d0f7c6ec0a016347a2c366e825f06683781e91ff798725",
+        "Created": "2026-12-21T19:23:05.020906125+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.77.30.0/24",
+                    "Gateway": "10.77.30.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "b956df824520867be0adb5d2f3943dfe30edc9d3a965db8bfa105378f84c140c",
+            "com.docker.compose.network": "backend",
+            "com.docker.compose.project": "akilli-kampus-g12",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "1717d0a92875b9262ec4769b6d97caa54f71db60d6d92d4dd842dd46827d9178": {
+                "Name": "g12-app1",
+                "EndpointID": "661a20de1c188fb12ad43e1f1c74a7fc7a1bb610013f9deb19d7ca0c0df73c85",
+                "MacAddress": "42:63:54:ab:bb:4d",
+                "IPv4Address": "10.77.30.11/24",
+                "IPv6Address": ""
+            },
+            "29ed9086606d2a39e276ed6b3b8e1139c7b7e32abf3d3a59976170a33122be6d": {
+                "Name": "g12-broker",
+                "EndpointID": "1ee51b6d72e480f64fb59a8437fece2d5253b5f792bc6d480a7d982a361a1f40",
+                "MacAddress": "fa:b0:97:16:96:5e",
+                "IPv4Address": "10.77.30.20/24",
+                "IPv6Address": ""
+            },
+            "3bc107d1fc260a360304efa2f7e1dc59bf2a9402cd639aa11e8abb557f68fcb1": {
+                "Name": "g12-app2",
+                "EndpointID": "526571ef20eb0db8985bddd40d35413ba45b4c28dedf7f1d0fc2858c57b46538",
+                "MacAddress": "4a:fc:59:cc:ed:86",
+                "IPv4Address": "10.77.30.12/24",
+                "IPv6Address": ""
+            },
+            "87cc758e201de523f570fb2b1024f237a45c6c4981376df6ab9a181beaa030b9": {
+                "Name": "g12-collector",
+                "EndpointID": "210497fe53d81167785402cc01c66394cdd398c78b87d902e8ef7f869f3c7519",
+                "MacAddress": "e2:61:3c:63:72:63",
+                "IPv4Address": "10.77.30.30/24",
+                "IPv6Address": ""
+            },
+            "8d39701c742e9c352cdf031b760669b74949bec211f941375584c3ac13af8a2d": {
+                "Name": "g12-proxy",
+                "EndpointID": "a4fedff07bbc7fcb0b7f51a21638d58c89bdbf31186201017ea4f2b6d316ee82",
+                "MacAddress": "ce:10:11:7b:ec:04",
+                "IPv4Address": "10.77.30.10/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.77.30.0/24": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 248
+                    }
+                }
+            }
+        }
+    }
+]

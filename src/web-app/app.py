@@ -2,7 +2,7 @@
 import json
 import os
 from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 INSTANCE_ID = os.getenv("INSTANCE_ID", "app-unknown")
 PORT = int(os.getenv("APP_PORT", "8000"))
@@ -38,6 +38,6 @@ class CampusHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", PORT), CampusHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), CampusHandler)
     print(f"[{INSTANCE_ID}] listening on 0.0.0.0:{PORT}", flush=True)
     server.serve_forever()
