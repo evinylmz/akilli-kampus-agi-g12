@@ -1,0 +1,13 @@
+# Baslangic HTTPS iskeleti (Gorev 1-3) - Elif Ozdemir (Gorev 4 & 8) tarafindan genisletilecektir
+{
+	local_certs
+}
+
+{$PORTAL_DOMAIN:portal.g12.test} {
+	tls internal
+	reverse_proxy app1:8000 app2:8000 {
+		lb_policy round_robin
+		health_uri /health
+		health_interval 5s
+	}
+}
