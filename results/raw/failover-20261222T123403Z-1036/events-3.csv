@@ -1,0 +1,5 @@
+experiment_id,repeat,elapsed_ms_and_action,state
+failover-20261222T123403Z-1036,3,30133:stop,requested
+failover-20261222T123403Z-1036,3,32667:stop,completed
+failover-20261222T123403Z-1036,3,60156:start,requested
+failover-20261222T123403Z-1036,3,62735:start,completed
