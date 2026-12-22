@@ -21,5 +21,6 @@ class CampusApp(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("0.0.0.0", 8080), CampusApp) as server:
-        server.serve_forever()
+    port = int(os.getenv("APP_PORT", "8000"))
+    with ThreadingHTTPServer(("0.0.0.0", port), CampusApp) as server:
+        server.serve_forever() 
