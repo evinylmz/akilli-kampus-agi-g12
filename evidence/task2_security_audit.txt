@@ -1,0 +1,44 @@
+=== Akilli Kampus Agi (Grup 12) - Konteyner Guvenlik ve En Az Yetki Denetimi ===
+Kayit zamani (UTC): 2026-12-23T12:39:52Z
+
+--- 1. Ag Uyelikleri ve Ortak Varsayilan Ag Kontrolu ---
+  g12-client1 -> [g12_users]
+  g12-client2 -> [g12_users]
+  g12-proxy -> [g12_backend g12_users]
+  g12-app1 -> [g12_backend]
+  g12-app2 -> [g12_backend]
+  g12-broker -> [g12_backend g12_devices]
+  g12-sensor1 -> [g12_devices]
+  g12-sensor2 -> [g12_devices]
+  g12-collector -> [g12_backend]
+  g12_backend Internal bayragi: true
+  [DOGRULANDI] Ortak default ag yok ve g12_backend internal:true durumunda.
+
+--- 2. Ana Makine Port Ifsa Kontrolu (app1, app2, broker disari acilmamali) ---
+  g12-app1 host port eslemesi: YOK
+  g12-app2 host port eslemesi: YOK
+  g12-broker host port eslemesi: YOK
+  g12-sensor1 host port eslemesi: YOK
+  g12-sensor2 host port eslemesi: YOK
+  g12-collector host port eslemesi: YOK
+  g12-client1 host port eslemesi: YOK
+  g12-client2 host port eslemesi: YOK
+  g12-proxy host port eslemesi: 443/tcp->127.0.0.1:8443
+  [DOGRULANDI] Uygulamalar ve broker disari kapali; proxy yalnizca 127.0.0.1'e bagli.
+
+--- 3. Ag Yonetim Yetkisi (NET_ADMIN) En Az Yetki Denetimi ---
+  [DENEY BILESENI] g12-client1 CapAdd: [CAP_NET_ADMIN]
+  [DENEY BILESENI] g12-sensor1 CapAdd: [CAP_NET_ADMIN]
+  [DENEY BILESENI] g12-sensor2 CapAdd: [CAP_NET_ADMIN]
+  [STANDART SERVIS] g12-client2 CapAdd: []
+  [STANDART SERVIS] g12-proxy CapAdd: []
+  [STANDART SERVIS] g12-app1 CapAdd: []
+  [STANDART SERVIS] g12-app2 CapAdd: []
+  [STANDART SERVIS] g12-broker CapAdd: []
+  [STANDART SERVIS] g12-collector CapAdd: []
+  [DOGRULANDI] NET_ADMIN yalnizca tc netem uygulayacak deney bilesenlerine verilmistir.
+
+--- 4. Istemcilerde CA Ozel Anahtar Sizintisi Kontrolu ---
+  client1 /etc/kampus-certs icerigi: [caddy-ca.crt]
+  client2 /etc/kampus-certs icerigi: [caddy-ca.crt]
+  [DOGRULANDI] Istemcilere yalnizca acik CA sertifikasi verilmis, CA ozel anahtari kopyalanmamistir.
