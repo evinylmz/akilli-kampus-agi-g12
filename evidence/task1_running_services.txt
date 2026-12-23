@@ -1,0 +1,13 @@
+=== Temiz Kurulumdan Sonra Calisan Servis Listesi ===
+Komut: ./scripts/up.sh
+
+NAME            IMAGE                                                                                                 COMMAND                  SERVICE     CREATED         STATUS         PORTS
+g12-app1        python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0   "python app.py"          app1        6 seconds ago   Up 6 seconds   
+g12-app2        python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0   "python app.py"          app2        6 seconds ago   Up 5 seconds   
+g12-broker      eclipse-mosquitto:2.0.20@sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb      "/docker-entrypoint.…"   broker      6 seconds ago   Up 5 seconds   1883/tcp
+g12-client1     akilli-kampus-client:1.0.0                                                                            "sleep infinity"         client1     6 seconds ago   Up 5 seconds   
+g12-client2     akilli-kampus-client:1.0.0                                                                            "sleep infinity"         client2     6 seconds ago   Up 5 seconds   
+g12-collector   python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0   "python collector.py"    collector   6 seconds ago   Up 4 seconds   
+g12-proxy       caddy:2.8.4-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17            "caddy run --config …"   proxy       6 seconds ago   Up 4 seconds   80/tcp, 2019/tcp, 443/udp, 127.0.0.1:8443->443/tcp
+g12-sensor1     python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0   "python sensor.py"       sensor1     6 seconds ago   Up 5 seconds   
+g12-sensor2     python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0   "python sensor.py"       sensor2     6 seconds ago   Up 5 seconds   

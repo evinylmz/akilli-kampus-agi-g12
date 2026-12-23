@@ -12,15 +12,15 @@
 ## 2. Görev Bazlı Kontrol Listesi
 
 ### Evin Yılmaz — Altyapı, Ağ Planı ve Protokol İncelemesi (Görev 1, 2, 3)
-- [ ] Linux ve Docker/Compose sürümlerinin kaydedilmesi; sabit sürüm etiketli (mümkünse digest'li, `latest` yok) `compose.yaml`.
-- [ ] `.env.example` ve tek komutla açan/kapatan başlatma–durdurma betikleri; README'de kurulum, çalıştırma, durdurma ve temizleme adımları.
-- [ ] `client1`/`client2` imajı (`dig`, `curl`, `tcpdump`, `ping` içerir).
-- [ ] `users`, `devices` ve `backend` (`internal: true`) ağlarının açık üyelikle tanımlanması; ortak varsayılan ağ yok, app ve broker için host portu yok.
-- [ ] Deney bileşenlerine yalnızca gerekli yerde `NET_ADMIN` yetkisi (Oğuzhan ile birlikte).
-- [ ] Topoloji çizimi, `docker network inspect`, `ip addr` / `ip route` çıktıları.
-- [ ] İki doğrudan erişim yasağının testi (client → app, sensor → app), hedefler ayaktayken.
-- [ ] `portal.g12.test` takma adı ve `dig` ile Docker yerleşik DNS çözümlemesi; DHCP/yetkili DNS olmadığının açıklaması.
-- [ ] ARP + TCP üçlü el sıkışma PCAP'i; TLS el sıkışma PCAP'i (Elif'in Caddy kurulumu hazır olduktan sonra).
+- [x] Linux ve Docker/Compose sürümlerinin kaydedilmesi; sabit sürüm etiketli (mümkünse digest'li, `latest` yok) `compose.yaml`.
+- [x] `.env.example` ve tek komutla açan/kapatan başlatma–durdurma betikleri; README'de kurulum, çalıştırma, durdurma ve temizleme adımları.
+- [x] `client1`/`client2` imajı (`dig`, `curl`, `tcpdump`, `ping` içerir).
+- [x] `users`, `devices` ve `backend` (`internal: true`) ağlarının açık üyelikle tanımlanması; ortak varsayılan ağ yok, app ve broker için host portu yok.
+- [x] Deney bileşenlerine yalnızca gerekli yerde `NET_ADMIN` yetkisi (Oğuzhan ile birlikte).
+- [x] Topoloji çizimi, `docker network inspect`, `ip addr` / `ip route` çıktıları.
+- [x] İki doğrudan erişim yasağının testi (client → app, sensor → app), hedefler ayaktayken.
+- [x] `portal.g12.test` takma adı ve `dig` ile Docker yerleşik DNS çözümlemesi; DHCP/yetkili DNS olmadığının açıklaması.
+- [x] ARP + TCP üçlü el sıkışma PCAP'i; TLS el sıkışma PCAP'i (Elif'in Caddy kurulumu sonrası gerekirse yenilenecek).
 
 ### Elif Özdemir — HTTPS, Web Servisleri ve Kesinti Deneyi (Görev 4, 8)
 - [ ] `app1`/`app2`: aynı web uygulaması; `/health` → 200, ana yanıt örnek kimliğini gösterir.
@@ -118,5 +118,5 @@ Yapay zekâ ile üretilen veya düzenlenen her kod/metin buraya işlenir; ilgili
 | Üye | Dosya / Bölüm | Araç | Nasıl kullanıldı |
 | :--- | :--- | :--- | :--- |
 | Evin Yılmaz | `contributions.md` | Antigravity | Görev dağılımının PDF ile karşılaştırılması ve dosyanın yeniden düzenlenmesi |
-
 | Elif Özdemir | `src/web-app/`, `config/caddy/Caddyfile`, `scripts/failover.sh`, `docs/failover.md` | ChatGPT | İlk kod ve yapılandırma taslakları, Docker ve HTTPS test adımları, deney betiğinin zamanlama düzeltmesi ve ölçüm sonuçlarının raporlanması için kullanıldı. Komutları kendi ortamımda çalıştırdım ve sonuçları gerçek CSV ve log kayıtlarından kontrol ettim. |
+| Evin Yılmaz | `compose.yaml`, `scripts/`, `docs/`, `README.md` | Antigravity | Görev 1–2–3 Compose ağ mimarisi, otomatik yalıtım/güvenlik/PCAP betikleri ve Rapor Bölüm 2–3–4 taslak dokümantasyonu |
