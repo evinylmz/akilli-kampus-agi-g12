@@ -1,43 +1,26 @@
-"""Baslangic web servisi iskeleti (Gorev 1-3) - Elif Ozdemir (Gorev 4) tarafindan genisletilecektir."""
-import json
 import os
-from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-INSTANCE_ID = os.getenv("INSTANCE_ID", "app-unknown")
-PORT = int(os.getenv("APP_PORT", "8000"))
-TEAM_OWNER = "elif_ozdemir"
 
-
-class CampusHandler(BaseHTTPRequestHandler):
-    protocol_version = "HTTP/1.1"
-
-    def _send_json(self, status_code: int, payload: dict) -> None:
-        body = (json.dumps(payload) + "\n").encode("utf-8")
-        self.send_response(status_code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_GET(self) -> None:
-        now = datetime.now(timezone.utc).isoformat()
+class CampusApp(BaseHTTPRequestHandler):
+    def do_GET(self):
         if self.path == "/health":
-            self._send_json(200, {"status": "ok", "instance_id": INSTANCE_ID, "timestamp": now})
+            status, body = 200, "OK\n"
+        elif self.path == "/":
+            instance_id = os.getenv("INSTANCE_ID", "app-local")
+            status, body = 200, f"Akilli Kampus Agi | instance={instance_id}\n"
         else:
-            self._send_json(
-                200,
-                {
-                    "service": "akilli-kampus-portal",
-                    "group": "g12",
-                    "instance_id": INSTANCE_ID,
-                    "path": self.path,
-                    "timestamp": now,
-                },
-            )
+            status, body = 404, "Not found\n"
+
+        response = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(response)))
+        self.end_headers()
+        self.wfile.write(response)
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", PORT), CampusHandler)
-    print(f"[{INSTANCE_ID}] listening on 0.0.0.0:{PORT}", flush=True)
-    server.serve_forever()
+    port = int(os.getenv("APP_PORT", "8000"))
+    with ThreadingHTTPServer(("0.0.0.0", port), CampusApp) as server:
+        server.serve_forever() 

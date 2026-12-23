@@ -118,4 +118,5 @@ Yapay zekâ ile üretilen veya düzenlenen her kod/metin buraya işlenir; ilgili
 | Üye | Dosya / Bölüm | Araç | Nasıl kullanıldı |
 | :--- | :--- | :--- | :--- |
 | Evin Yılmaz | `contributions.md` | Antigravity | Görev dağılımının PDF ile karşılaştırılması ve dosyanın yeniden düzenlenmesi |
+| Elif Özdemir | `src/web-app/`, `config/caddy/Caddyfile`, `scripts/failover.sh`, `docs/failover.md` | ChatGPT | İlk kod ve yapılandırma taslakları, Docker ve HTTPS test adımları, deney betiğinin zamanlama düzeltmesi ve ölçüm sonuçlarının raporlanması için kullanıldı. Komutları kendi ortamımda çalıştırdım ve sonuçları gerçek CSV ve log kayıtlarından kontrol ettim. |
 | Evin Yılmaz | `compose.yaml`, `scripts/`, `docs/`, `README.md` | Antigravity | Görev 1–2–3 Compose ağ mimarisi, otomatik yalıtım/güvenlik/PCAP betikleri ve Rapor Bölüm 2–3–4 taslak dokümantasyonu |
