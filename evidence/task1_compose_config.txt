@@ -1,0 +1,293 @@
+=== Docker Compose Yapilandirma Dogrulamasi ===
+DURUM: BASARILI (docker compose config --quiet cikis kodu 0)
+
+name: akilli-kampus-g12
+services:
+  app1:
+    restart: unless-stopped
+    container_name: g12-app1
+    command:
+      - python
+      - app.py
+    environment:
+      APP_PORT: "8000"
+      INSTANCE_ID: app1
+    hostname: app1
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    networks:
+      backend:
+        ipv4_address: 10.77.30.11
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/src/web-app
+        target: /app
+        read_only: true
+        bind: {}
+    working_dir: /app
+  app2:
+    restart: unless-stopped
+    container_name: g12-app2
+    command:
+      - python
+      - app.py
+    environment:
+      APP_PORT: "8000"
+      INSTANCE_ID: app2
+    hostname: app2
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    networks:
+      backend:
+        ipv4_address: 10.77.30.12
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/src/web-app
+        target: /app
+        read_only: true
+        bind: {}
+    working_dir: /app
+  broker:
+    restart: unless-stopped
+    container_name: g12-broker
+    hostname: broker
+    image: eclipse-mosquitto:2.0.20@sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb
+    networks:
+      backend:
+        ipv4_address: 10.77.30.20
+      devices:
+        ipv4_address: 10.77.20.10
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/mosquitto/mosquitto.conf
+        target: /mosquitto/config/mosquitto.conf
+        read_only: true
+        bind: {}
+      - type: volume
+        source: mosquitto_data
+        target: /mosquitto/data
+        volume: {}
+      - type: volume
+        source: mosquitto_log
+        target: /mosquitto/log
+        volume: {}
+  client1:
+    restart: unless-stopped
+    container_name: g12-client1
+    cap_add:
+      - NET_ADMIN
+    hostname: client1
+    image: akilli-kampus-client:1.0.0
+    networks:
+      users:
+        ipv4_address: 10.77.10.11
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/certs
+        target: /etc/kampus-certs
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/evidence
+        target: /workspace/evidence
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/results/raw
+        target: /workspace/results/raw
+        bind: {}
+    build:
+      context: /home/evinn/akilli-kampus-agi-g12/src/client
+      dockerfile: Dockerfile
+  client2:
+    restart: unless-stopped
+    container_name: g12-client2
+    hostname: client2
+    image: akilli-kampus-client:1.0.0
+    networks:
+      users:
+        ipv4_address: 10.77.10.12
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/certs
+        target: /etc/kampus-certs
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/evidence
+        target: /workspace/evidence
+        bind: {}
+    build:
+      context: /home/evinn/akilli-kampus-agi-g12/src/client
+      dockerfile: Dockerfile
+  collector:
+    restart: unless-stopped
+    container_name: g12-collector
+    command:
+      - python
+      - collector.py
+    environment:
+      GROUP_ID: g12
+    hostname: collector
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    networks:
+      backend:
+        ipv4_address: 10.77.30.30
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/src/collector
+        target: /app
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/certs
+        target: /etc/kampus-certs
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/results/raw
+        target: /results/raw
+        bind: {}
+    working_dir: /app
+    depends_on:
+      broker:
+        condition: service_started
+        required: true
+  proxy:
+    restart: unless-stopped
+    container_name: g12-proxy
+    environment:
+      PORTAL_DOMAIN: portal.g12.test
+    hostname: proxy
+    image: caddy:2.8.4-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
+    networks:
+      backend:
+        ipv4_address: 10.77.30.10
+      users:
+        aliases:
+          - portal.g12.test
+        ipv4_address: 10.77.10.10
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/caddy/Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind: {}
+      - type: volume
+        source: caddy_data
+        target: /data
+        volume: {}
+      - type: volume
+        source: caddy_config
+        target: /config
+        volume: {}
+    depends_on:
+      app1:
+        condition: service_started
+        required: true
+      app2:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 443
+        published: "8443"
+        protocol: tcp
+  sensor1:
+    restart: unless-stopped
+    container_name: g12-sensor1
+    cap_add:
+      - NET_ADMIN
+    command:
+      - python
+      - sensor.py
+    environment:
+      GROUP_ID: g12
+      SENSOR_ID: sensor1
+    hostname: sensor1
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    networks:
+      devices:
+        ipv4_address: 10.77.20.11
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/src/sensors
+        target: /app
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/certs
+        target: /etc/kampus-certs
+        read_only: true
+        bind: {}
+    working_dir: /app
+    depends_on:
+      broker:
+        condition: service_started
+        required: true
+  sensor2:
+    restart: unless-stopped
+    container_name: g12-sensor2
+    cap_add:
+      - NET_ADMIN
+    command:
+      - python
+      - sensor.py
+    environment:
+      GROUP_ID: g12
+      SENSOR_ID: sensor2
+    hostname: sensor2
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    networks:
+      devices:
+        ipv4_address: 10.77.20.12
+    volumes:
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/src/sensors
+        target: /app
+        read_only: true
+        bind: {}
+      - type: bind
+        source: /home/evinn/akilli-kampus-agi-g12/config/certs
+        target: /etc/kampus-certs
+        read_only: true
+        bind: {}
+    working_dir: /app
+    depends_on:
+      broker:
+        condition: service_started
+        required: true
+networks:
+  backend:
+    name: g12_backend
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
+          gateway: 10.77.30.1
+    internal: true
+  devices:
+    name: g12_devices
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.20.0/24
+          gateway: 10.77.20.1
+  users:
+    name: g12_users
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+          gateway: 10.77.10.1
+volumes:
+  caddy_config:
+    name: akilli-kampus-g12_caddy_config
+  caddy_data:
+    name: akilli-kampus-g12_caddy_data
+  mosquitto_data:
+    name: akilli-kampus-g12_mosquitto_data
+  mosquitto_log:
+    name: akilli-kampus-g12_mosquitto_log

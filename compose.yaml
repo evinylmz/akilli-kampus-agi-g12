@@ -1,0 +1,207 @@
+# Akilli Kampus Agi - Grup 12 Docker Compose Yapilandirmasi
+# Sorumlu: evin_yilmaz (Gorev 1, 2, 3)
+# Not: Tum imajlar sabit surum etiketi ve SHA256 digest ile belirtilmistir (latest kullanilmaz).
+
+name: ${PROJECT_NAME:-akilli-kampus-g12}
+
+services:
+  proxy:
+    image: caddy:2.8.4-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
+    container_name: g12-proxy
+    hostname: proxy
+    restart: unless-stopped
+    environment:
+      PORTAL_DOMAIN: ${PORTAL_DOMAIN:-portal.g12.test}
+    ports:
+      - "127.0.0.1:${PROXY_HOST_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./config/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    depends_on:
+      - app1
+      - app2
+    networks:
+      users:
+        ipv4_address: ${IP_PROXY_USERS:-10.77.10.10}
+        aliases:
+          - ${PORTAL_DOMAIN:-portal.g12.test}
+      backend:
+        ipv4_address: ${IP_PROXY_BACKEND:-10.77.30.10}
+
+  app1:
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    container_name: g12-app1
+    hostname: app1
+    restart: unless-stopped
+    environment:
+      INSTANCE_ID: app1
+      APP_PORT: ${APP_PORT:-8000}
+    volumes:
+      - ./src/web-app:/app:ro
+    working_dir: /app
+    command: ["python", "app.py"]
+    networks:
+      backend:
+        ipv4_address: ${IP_APP1_BACKEND:-10.77.30.11}
+
+  app2:
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    container_name: g12-app2
+    hostname: app2
+    restart: unless-stopped
+    environment:
+      INSTANCE_ID: app2
+      APP_PORT: ${APP_PORT:-8000}
+    volumes:
+      - ./src/web-app:/app:ro
+    working_dir: /app
+    command: ["python", "app.py"]
+    networks:
+      backend:
+        ipv4_address: ${IP_APP2_BACKEND:-10.77.30.12}
+
+  broker:
+    image: eclipse-mosquitto:2.0.20@sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb
+    container_name: g12-broker
+    hostname: broker
+    restart: unless-stopped
+    volumes:
+      - ./config/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    networks:
+      devices:
+        ipv4_address: ${IP_BROKER_DEVICES:-10.77.20.10}
+      backend:
+        ipv4_address: ${IP_BROKER_BACKEND:-10.77.30.20}
+
+  sensor1:
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    container_name: g12-sensor1
+    hostname: sensor1
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    environment:
+      SENSOR_ID: sensor1
+      GROUP_ID: ${GROUP_ID:-g12}
+    volumes:
+      - ./src/sensors:/app:ro
+      - ./config/certs:/etc/kampus-certs:ro
+    working_dir: /app
+    command: ["python", "sensor.py"]
+    depends_on:
+      - broker
+    networks:
+      devices:
+        ipv4_address: ${IP_SENSOR1_DEVICES:-10.77.20.11}
+
+  sensor2:
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    container_name: g12-sensor2
+    hostname: sensor2
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    environment:
+      SENSOR_ID: sensor2
+      GROUP_ID: ${GROUP_ID:-g12}
+    volumes:
+      - ./src/sensors:/app:ro
+      - ./config/certs:/etc/kampus-certs:ro
+    working_dir: /app
+    command: ["python", "sensor.py"]
+    depends_on:
+      - broker
+    networks:
+      devices:
+        ipv4_address: ${IP_SENSOR2_DEVICES:-10.77.20.12}
+
+  collector:
+    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    container_name: g12-collector
+    hostname: collector
+    restart: unless-stopped
+    environment:
+      GROUP_ID: ${GROUP_ID:-g12}
+    volumes:
+      - ./src/collector:/app:ro
+      - ./config/certs:/etc/kampus-certs:ro
+      - ./results/raw:/results/raw
+    working_dir: /app
+    command: ["python", "collector.py"]
+    depends_on:
+      - broker
+    networks:
+      backend:
+        ipv4_address: ${IP_COLLECTOR_BACKEND:-10.77.30.30}
+
+  client1:
+    build:
+      context: ./src/client
+      dockerfile: Dockerfile
+    image: akilli-kampus-client:1.0.0
+    container_name: g12-client1
+    hostname: client1
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./config/certs:/etc/kampus-certs:ro
+      - ./evidence:/workspace/evidence
+      - ./results/raw:/workspace/results/raw
+    networks:
+      users:
+        ipv4_address: ${IP_CLIENT1_USERS:-10.77.10.11}
+
+  client2:
+    build:
+      context: ./src/client
+      dockerfile: Dockerfile
+    image: akilli-kampus-client:1.0.0
+    container_name: g12-client2
+    hostname: client2
+    restart: unless-stopped
+    volumes:
+      - ./config/certs:/etc/kampus-certs:ro
+      - ./evidence:/workspace/evidence
+    networks:
+      users:
+        ipv4_address: ${IP_CLIENT2_USERS:-10.77.10.12}
+
+networks:
+  users:
+    name: g12_users
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${USERS_SUBNET:-10.77.10.0/24}
+          gateway: ${USERS_GATEWAY:-10.77.10.1}
+
+  devices:
+    name: g12_devices
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${DEVICES_SUBNET:-10.77.20.0/24}
+          gateway: ${DEVICES_GATEWAY:-10.77.20.1}
+
+  backend:
+    name: g12_backend
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: ${BACKEND_SUBNET:-10.77.30.0/24}
+          gateway: ${BACKEND_GATEWAY:-10.77.30.1}
+
+volumes:
+  caddy_data:
+  caddy_config:
+  mosquitto_data:
+  mosquitto_log:

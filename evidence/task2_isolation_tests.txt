@@ -1,0 +1,37 @@
+=== Akilli Kampus Agi (Grup 12) - Gorev 2 Ag Yalitimi ve Erisim Yasagi Testleri ===
+Kayit zamani (UTC): 2026-12-21T16:31:38Z
+
+--- On Kosul 1: Hedef servisler (app1 ve app2) su an ayakta ve HTTP 200 donduruyor mu? ---
+  [KANIT] app1 (http://10.77.30.11:8000/health) AYAKTA -> HTTP 200: {"status": "ok", "instance_id": "app1", "timestamp": "2026-12-21T16:31:39.652946+00:00"}
+  [KANIT] app2 (http://10.77.30.12:8000/health) AYAKTA -> HTTP 200: {"status": "ok", "instance_id": "app2", "timestamp": "2026-12-21T16:31:39.655237+00:00"}
+
+--- On Kosul 2: proxy ve broker IP yonlendiricisi (router) olarak calismiyor mu? ---
+  proxy net.ipv4.ip_forward = 0
+  broker net.ipv4.ip_forward = 0
+  [BASARILI] Cok aga bagli servislerde IP yonlendirme kapali.
+
+--- Pozitif Test: client1 -> https://portal.g12.test/health (TCP 443, gecerli CA ile) ---
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+content-type: application/json
+date: Mon, 21 Dec 2026 16:31:40 GMT
+server: Caddy
+server: BaseHTTP/0.6 Python/3.12.8
+content-length: 89
+
+{"status": "ok", "instance_id": "app2", "timestamp": "2026-12-21T16:31:40.640677+00:00"}
+  [BASARILI] client1 -> proxy HTTPS 200 dogrulandi (curl -k kullanilmadi).
+
+--- Negatif Test 1 (Zorunlu): client1 (10.77.10.11) -> app1 IP:port (10.77.30.11:8000) ---
+* Failed to connect to 10.77.30.11 port 8000 after 3001 ms: Timeout was reached
+* Closing connection 0
+curl: (28) Failed to connect to 10.77.30.11 port 8000 after 3001 ms: Timeout was reached
+  [BASARILI - ENGELLENDI] app1 ayaktayken client1 -> 10.77.30.11:8000 baglantisi basarisiz oldu (curl cikis kodu: 28).
+
+--- Negatif Test 2 (Zorunlu): sensor1 (10.77.20.11) -> app1 IP:port (10.77.30.11:8000) ---
+  Baglanti reddedildi/zaman asimi: TimeoutError: timed out
+  [BASARILI - ENGELLENDI] app1 ayaktayken sensor1 -> 10.77.30.11:8000 baglantisi basarisiz oldu (cikis kodu: 1).
+
+--- Ek Yalitim Kontrolu: backend internal:true (collector dis aga cikamaz) ---
+  Dis ag erisimi engelli: OSError: [Errno 101] Network is unreachable
+  [BASARILI - ENGELLENDI] backend (internal: true) dis ag erisimini engelledi.
