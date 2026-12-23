@@ -1,4 +1,4 @@
-﻿# Akıllı Kampüs Ağı — Grup 12 (`akilli-kampus-agi-g12`)
+# Akıllı Kampüs Ağı — Grup 12 (`akilli-kampus-agi-g12`)
 
 Bilgisayar Ağları dersi dönem projesi kapsamında; kampüs web portalı hizmetini ve IoT sensör haberleşmesini tek bir Linux makinesi üzerinde **birbirinden ayrılmış üç sanal ağ** (`users`, `devices`, `backend`) ile çalıştıran, yetkisiz erişimleri ağ ve uygulama katmanlarında engelleyen, kontrollü ağ bozulması (`tc netem`) ve sunucu kesintisi (failover) altında davranışı ölçülebilir biçimde doğrulayan Docker Compose laboratuvar ortamı.
 
@@ -90,6 +90,12 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 
 # Görev 3: Docker gömülü DNS çözümlemesini doğrula ve DNS + ARP/TCP/TLS PCAP kayıtlarını yakala
 ./scripts/capture_task3_protocols.sh
+
+# Güvenlik ve en az yetki (NET_ADMIN, port ifşası, CA özel anahtar) denetimini çalıştır
+./scripts/audit_security.sh
+
+# Teslim paketini (BA_2026_2027_grup12.zip) gizli veri sızıntı kontrolüyle üret
+./scripts/build_submission_zip.sh
 ```
 
 ### Durdurma ve Temizleme

@@ -118,4 +118,4 @@ Yapay zekâ ile üretilen veya düzenlenen her kod/metin buraya işlenir; ilgili
 | Üye | Dosya / Bölüm | Araç | Nasıl kullanıldı |
 | :--- | :--- | :--- | :--- |
 | Evin Yılmaz | `contributions.md` | Antigravity | Görev dağılımının PDF ile karşılaştırılması ve dosyanın yeniden düzenlenmesi |
-| Evin Yılmaz | `compose.yaml`, `scripts/`, `docs/`, `README.md` | Antigravity | Görev 1–2–3 Compose ağ mimarisi, otomatik yalıtım/PCAP doğrulama betikleri ve protokol analizi dokümantasyonu |
+| Evin Yılmaz | `compose.yaml`, `scripts/`, `docs/`, `README.md` | Antigravity | Görev 1–2–3 Compose ağ mimarisi, otomatik yalıtım/güvenlik/PCAP betikleri ve Rapor Bölüm 2–3–4 taslak dokümantasyonu |
