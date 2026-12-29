@@ -163,7 +163,8 @@ services:
     build:
       context: ./src/client
       dockerfile: Dockerfile
-    image: akilli-kampus-client:1.0.0
+    # client1 ile ayni etiket olursa paralel derleme "already exists" hatasi verir
+    image: akilli-kampus-client2:1.0.0
     container_name: g12-client2
     hostname: client2
     restart: unless-stopped
