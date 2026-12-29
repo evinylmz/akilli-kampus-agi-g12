@@ -21,7 +21,7 @@ mode = sys.argv[1]
 out_zip = Path(sys.argv[2])
 root = Path(".").resolve()
 
-FORBIDDEN_DIRS = {".git", "__pycache__", ".venv", ".vscode"}
+FORBIDDEN_DIRS = {".git", "__pycache__", ".venv", ".vscode", "trial"}
 FORBIDDEN_PATTERNS = [
     ".env",
     "*.key",
