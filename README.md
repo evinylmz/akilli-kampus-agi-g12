@@ -98,6 +98,23 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 ./scripts/build_submission_zip.sh
 ```
 
+### Ağ Bozulması, Ölçüm ve Grafikler (Görev 6, 7)
+
+```bash
+# Kısa deneme: results/trial/ altına yazar, git'e ve rapora girmez
+./scripts/bench/run_http.sh --trial
+
+# Gerçek HTTP ölçümü (900 istek): önce docs/hipotezler.md commit edilmiş olmalıdır
+./scripts/bench/run_http.sh
+
+# Tek bir profili elle uygula / temizle
+./scripts/netem/netem.sh apply P1 client1
+./scripts/netem/netem.sh clear client1
+
+# Hesap testlerini çalıştır, results/summary/ tablolarını ve results/figures/ grafiklerini üret
+./scripts/analyze.sh
+```
+
 ### Durdurma ve Temizleme
 
 ```bash
