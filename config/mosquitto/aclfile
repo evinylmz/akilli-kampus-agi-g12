@@ -1,0 +1,12 @@
+# Konu tabanli yetkiler (Gorev 5). Burada izin verilmeyen her erisim reddedilir.
+# "user" satirindan once genel "topic" kurali yazilmaz; yazilirsa anonimlere uygulanir.
+
+user sensor1
+topic write campus/g12/sensor1/#
+
+user sensor2
+topic write campus/g12/sensor2/#
+
+user collector
+topic read campus/g12/sensor1/#
+topic read campus/g12/sensor2/#
