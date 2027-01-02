@@ -108,11 +108,13 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 ### Ağ Bozulması, Ölçüm ve Grafikler (Görev 6, 7)
 
 ```bash
-# Kısa deneme: results/trial/ altına yazar, git'e ve rapora girmez
+# Kısa denemeler: results/trial/ altına yazar, git'e ve rapora girmez
 ./scripts/bench/run_http.sh --trial
+./scripts/bench/run_mqtt.sh --trial
 
-# Gerçek HTTP ölçümü (900 istek): önce docs/hipotezler.md commit edilmiş olmalıdır
-./scripts/bench/run_http.sh
+# Gerçek ölçümler: önce docs/hipotezler.md commit edilmiş olmalıdır. Aynı anda çalıştırmayın.
+./scripts/bench/run_http.sh   # 900 istek
+./scripts/bench/run_mqtt.sh   # 18 koşu, yaklaşık 45 dakika; bilgisayar uyku moduna geçmemeli
 
 # Tek bir profili elle uygula / temizle
 ./scripts/netem/netem.sh apply P1 client1

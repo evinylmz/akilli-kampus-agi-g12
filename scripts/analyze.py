@@ -175,7 +175,7 @@ def draw_repeats(ax, x, values, color, label=None, marker="o"):
     ax.hlines(mean, x - 0.15, x + 0.15, color=color, lw=2, zorder=2)
     ax.scatter([x + o for o in offsets], values, s=45, color=color, marker=marker,
                edgecolor="white", linewidth=1, zorder=3, label=label)
-    ax.annotate(f"ort. {number(mean)}", (x, max(values)), xytext=(0, 8),
+    ax.annotate(number(mean), (x, max(values)), xytext=(0, 8),
                 textcoords="offset points", ha="center", color=INK)
 
 
