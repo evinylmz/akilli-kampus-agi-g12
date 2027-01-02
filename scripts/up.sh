@@ -39,6 +39,9 @@ evin_yilmaz_prepare_env
 echo "[up.sh] Compose yapilandirmasi dogrulaniyor..."
 docker compose config --quiet
 
+echo "[up.sh] MQTT sertifikasi ve kullanicilari hazirlaniyor..."
+./scripts/mqtt_setup.sh
+
 echo "[up.sh] Servisler baslatiliyor (ilk calistirmada imaj indirme internet gerektirebilir)..."
 docker compose up -d --build
 

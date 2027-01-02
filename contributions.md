@@ -32,13 +32,13 @@
 - [ ] Olay zamanları, proxy logu, örnek kimlikleri ve başarısız istek sayısı; toparlanma süresinin hesaplanması.
 
 ### Meltem Can — IoT İletişimi, MQTT Güvenliği ve Senaryo (Görev 5, 9)
-- [ ] Kampüs kullanım senaryosunun seçilmesi; iki sensörün sentetik veri dağılımı ve farkının tasarlanması.
-- [ ] Mosquitto: MQTT 5.0, TLS (8883), anonim erişim kapalı, ayrı kullanıcılar, konu tabanlı ACL (`campus/g12/sensor1/...`, `campus/g12/sensor2/...`).
-- [ ] Seçilen Mosquitto sürümünün ACL yönteminin belgelenmesi.
-- [ ] Test kullanıcılarını ve parolaları yerelde oluşturan betik/yönerge (gerçek parola repoya girmez).
-- [ ] `sensor1`/`sensor2`: saniyede bir JSON (`sensor_id`, `seq`, `sent_at`, `value`); CA ve sunucu adı doğrulaması açık.
-- [ ] Collector: iki konuyu okur, alınma zamanını da CSV'ye yazar (sütunlar Bölüm 4'teki sözleşmeye uygun).
-- [ ] En az 60 sn veri; yanlış parola, başka sensörün konusuna yazma ve collector yetkisiz yayın negatif testleri.
+- [x] Kampüs kullanım senaryosunun seçilmesi; iki sensörün sentetik veri dağılımı ve farkının tasarlanması.
+- [x] Mosquitto: MQTT 5.0, TLS (8883), anonim erişim kapalı, ayrı kullanıcılar, konu tabanlı ACL (`campus/g12/sensor1/...`, `campus/g12/sensor2/...`).
+- [x] Seçilen Mosquitto sürümünün ACL yönteminin belgelenmesi.
+- [x] Test kullanıcılarını ve parolaları yerelde oluşturan betik/yönerge (gerçek parola repoya girmez).
+- [x] `sensor1`/`sensor2`: saniyede bir JSON (`sensor_id`, `seq`, `sent_at`, `value`); CA ve sunucu adı doğrulaması açık.
+- [x] Collector: iki konuyu okur, alınma zamanını da CSV'ye yazar (sütunlar Bölüm 4'teki sözleşmeye uygun).
+- [x] En az 60 sn veri; yanlış parola, başka sensörün konusuna yazma ve collector yetkisiz yayın negatif testleri.
 
 ### Oğuzhan Hekimoğlu — Ölçüm Aracı, `tc netem` ve Analiz (Görev 6, 7)
 - [ ] Ölçüm ve analiz betiklerinin, servisler hazır olmadan önce sahte verilerle geliştirilmesi.
@@ -119,5 +119,6 @@ Yapay zekâ ile üretilen veya düzenlenen her kod/metin buraya işlenir; ilgili
 | :--- | :--- | :--- | :--- |
 | Evin Yılmaz | `contributions.md` | Antigravity | Görev dağılımının PDF ile karşılaştırılması ve dosyanın yeniden düzenlenmesi |
 | Elif Özdemir | `src/web-app/`, `config/caddy/Caddyfile`, `scripts/failover.sh`, `docs/failover.md` | ChatGPT | İlk kod ve yapılandırma taslakları, Docker ve HTTPS test adımları, deney betiğinin zamanlama düzeltmesi ve ölçüm sonuçlarının raporlanması için kullanıldı. Komutları kendi ortamımda çalıştırdım ve sonuçları gerçek CSV ve log kayıtlarından kontrol ettim. |
+| Meltem Can | `config/mosquitto/`, `src/sensors/`, `src/collector/`, `scripts/mqtt_setup.sh`, `scripts/mqtt_run.sh`, `scripts/test_mqtt_security.sh`, `docs/mqtt.md`, `docs/senaryo.md`, Rapor Bölüm 1 (senaryo) ve 5, `compose.yaml` (broker, sensör, collector) | Claude Code | Broker TLS, kullanıcı ve ACL yapılandırması, sensör ve collector kodu, koşu ve test betikleri, senaryo ile rapor metinlerinin ilk taslağı |
 | Evin Yılmaz | `compose.yaml`, `scripts/`, `docs/`, `README.md` | Antigravity | Görev 1–2–3 Compose ağ mimarisi, otomatik yalıtım/güvenlik/PCAP betikleri ve Rapor Bölüm 2–3–4 taslak dokümantasyonu |
 | Oğuzhan Hekimoğlu | `scripts/netem/`, `scripts/bench/`, `scripts/analyze.py`, `scripts/analyze.sh`, `scripts/test_analyze.py`, `src/analysis/`, README'nin ölçüm bölümü | Claude | Ağ bozma, HTTP ölçüm, analiz ve grafik betiklerinin yazılması ve kısa denemeyle test edilmesi |

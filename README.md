@@ -74,12 +74,13 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 `up.sh` betiği sırasıyla:
 1. Yerelde `.env` yoksa `.env.example` şablonundan kopyalar ve örnek parola alanlarını rastgele yerel parolalarla doldurur (`.env` ve `*.crt` dosyaları `.gitignore` ile depo dışında tutulur).
 2. `docker compose config --quiet` ile yapılandırmayı doğrular.
-3. `docker compose up -d --build` ile 9 servisin tamamını başlatır.
-4. Caddy'nin yerel CA **açık** sertifikasını `config/certs/caddy-ca.crt` konumuna çıkarır (`root.key` dışarı kopyalanmaz).
+3. `scripts/mqtt_setup.sh` ile MQTT TLS sertifikasını ve kullanıcılarını oluşturur (ayrıntı: [`docs/mqtt.md`](docs/mqtt.md)).
+4. `docker compose up -d --build` ile 9 servisin tamamını başlatır.
+5. Caddy'nin yerel CA **açık** sertifikasını `config/certs/caddy-ca.crt` konumuna çıkarır (`root.key` dışarı kopyalanmaz).
 
-*(Alternatif doğrudan Compose komutu: `cp -n .env.example .env && docker compose up -d --build`)*
+*(Alternatif doğrudan Compose komutu: `cp -n .env.example .env`, `.env` içindeki `CHANGE_ME` parolalarını değiştirin, ardından `./scripts/mqtt_setup.sh && docker compose up -d --build`)*
 
-### Doğrulama ve Kanıt Betikleri (Görev 1, 2, 3)
+### Doğrulama ve Kanıt Betikleri (Görev 1, 2, 3, 5)
 
 ```bash
 # Görev 1: Sürüm listesi, Compose doğrulaması ve çalışan servis kanıtlarını üret
@@ -93,6 +94,12 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 
 # Güvenlik ve en az yetki (NET_ADMIN, port ifşası, CA özel anahtar) denetimini çalıştır
 ./scripts/audit_security.sh
+
+# Görev 5: Broker TLS, kimlik doğrulama ve ACL testlerini çalıştır
+./scripts/test_mqtt_security.sh
+
+# Görev 5: İki sensörden en az 60 sn veri topla (evidence/task5_mqtt_data.csv)
+./scripts/mqtt_run.sh
 
 # Teslim paketini (BA_2026_2027_grup12.zip) gizli veri sızıntı kontrolüyle üret
 ./scripts/build_submission_zip.sh
@@ -136,7 +143,7 @@ Temiz bir klondan tüm ortamı ayağa kaldırmak için proje kök dizininde tek 
 | `config/` | Caddy (`Caddyfile`), Mosquitto (`mosquitto.conf`) ve yerel açık sertifika dizini (`certs/`) |
 | `src/` | `client`, `web-app`, `sensors` ve `collector` kaynak kodları / Dockerfile'ları |
 | `scripts/` | Başlatma (`up.sh`), durdurma/temizleme (`down.sh`), yalıtım, PCAP, `netem` ve ölçüm betikleri |
-| `docs/` | Topoloji (`topology.md`), protokol analizi (`protocol_analysis.md`) ve hata kayıtları (`hatalar.md`) |
+| `docs/` | Topoloji (`topology.md`), protokol analizi (`protocol_analysis.md`), MQTT (`mqtt.md`), senaryo (`senaryo.md`) ve hata kayıtları (`hatalar.md`) |
 | `evidence/` | Sürüm/ağ/yalıtım test çıktıları ve kısa `.pcap` paket yakalama kanıtları |
 | `results/` | Ham CSV/JSON ölçüm verileri (`raw/`) ve üretilen grafikler (`figures/`) |
 | `contributions.md` | Kişi bazlı görev dağılımı, kod inceleme eşleri ve yapay zekâ kullanım bildirimi |

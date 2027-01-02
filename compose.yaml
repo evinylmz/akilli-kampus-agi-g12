@@ -70,6 +70,9 @@ services:
     restart: unless-stopped
     volumes:
       - ./config/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./config/mosquitto/aclfile:/mosquitto/config/aclfile:ro
+      # Sunucu anahtari ve parola ozetleri: scripts/mqtt_setup.sh doldurur
+      - mqtt_secrets:/mosquitto/secrets:ro
       - mosquitto_data:/mosquitto/data
       - mosquitto_log:/mosquitto/log
     sysctls:
@@ -81,7 +84,8 @@ services:
         ipv4_address: ${IP_BROKER_BACKEND:-10.77.30.20}
 
   sensor1:
-    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    build: ./src/sensors
+    image: akilli-kampus-sensor1:1.0.0
     container_name: g12-sensor1
     hostname: sensor1
     restart: unless-stopped
@@ -94,7 +98,9 @@ services:
       - ./src/sensors:/app:ro
       - ./config/certs:/etc/kampus-certs:ro
     working_dir: /app
-    command: ["python", "sensor.py"]
+    # Bosta bekler; olcumu scripts/mqtt_run.sh baslatir, parolayi da o aktarir
+    init: true
+    command: ["sleep", "infinity"]
     depends_on:
       - broker
     networks:
@@ -102,7 +108,8 @@ services:
         ipv4_address: ${IP_SENSOR1_DEVICES:-10.77.20.11}
 
   sensor2:
-    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    build: ./src/sensors
+    image: akilli-kampus-sensor2:1.0.0
     container_name: g12-sensor2
     hostname: sensor2
     restart: unless-stopped
@@ -115,7 +122,8 @@ services:
       - ./src/sensors:/app:ro
       - ./config/certs:/etc/kampus-certs:ro
     working_dir: /app
-    command: ["python", "sensor.py"]
+    init: true
+    command: ["sleep", "infinity"]
     depends_on:
       - broker
     networks:
@@ -123,7 +131,8 @@ services:
         ipv4_address: ${IP_SENSOR2_DEVICES:-10.77.20.12}
 
   collector:
-    image: python:3.12.8-slim-bookworm@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+    build: ./src/collector
+    image: akilli-kampus-collector:1.0.0
     container_name: g12-collector
     hostname: collector
     restart: unless-stopped
@@ -134,7 +143,8 @@ services:
       - ./config/certs:/etc/kampus-certs:ro
       - ./results/raw:/results/raw
     working_dir: /app
-    command: ["python", "collector.py"]
+    init: true
+    command: ["sleep", "infinity"]
     depends_on:
       - broker
     networks:
@@ -204,5 +214,7 @@ networks:
 volumes:
   caddy_data:
   caddy_config:
+  mqtt_secrets:
+    name: g12_mqtt_secrets
   mosquitto_data:
   mosquitto_log:
