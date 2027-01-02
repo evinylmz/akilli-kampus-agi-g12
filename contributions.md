@@ -23,13 +23,13 @@
 - [x] ARP + TCP üçlü el sıkışma PCAP'i; TLS el sıkışma PCAP'i (Elif'in Caddy kurulumu sonrası gerekirse yenilenecek).
 
 ### Elif Özdemir — HTTPS, Web Servisleri ve Kesinti Deneyi (Görev 4, 8)
-- [ ] `app1`/`app2`: aynı web uygulaması; `/health` → 200, ana yanıt örnek kimliğini gösterir.
-- [ ] Caddy yerel CA ile HTTPS sonlandırma ve `app1`/`app2` yük dağıtımı.
-- [ ] Yalnızca CA sertifikasının istemciye verilmesi (CA özel anahtarı kopyalanmaz); `curl --cacert` ile doğrulama kanıtı (`curl -k` kullanılmaz).
-- [ ] Backend trafiği HTTP ise şifrelenmediğinin raporda açıkça yazılması.
-- [ ] Aktif sağlık kontrolü ve belgelenmiş yük dağıtım politikası.
-- [ ] Kesinti deneyi: saniyede 1 istek, 1 sn timeout; 30. sn `app1` durdur, 60. sn başlat, 90. sn bitir; 3 tekrar.
-- [ ] Olay zamanları, proxy logu, örnek kimlikleri ve başarısız istek sayısı; toparlanma süresinin hesaplanması.
+- [x] `app1`/`app2`: aynı web uygulaması; `/health` → 200, ana yanıt örnek kimliğini gösterir.
+- [x] Caddy yerel CA ile HTTPS sonlandırma ve `app1`/`app2` yük dağıtımı.
+- [x] Yalnızca CA sertifikasının istemciye verilmesi (CA özel anahtarı kopyalanmaz); `curl --cacert` ile doğrulama kanıtı (`curl -k` kullanılmaz).
+- [x] Backend trafiği HTTP ise şifrelenmediğinin raporda açıkça yazılması.
+- [x] Aktif sağlık kontrolü ve belgelenmiş yük dağıtım politikası.
+- [x] Kesinti deneyi: saniyede 1 istek, 1 sn timeout; 30. sn `app1` durdur, 60. sn başlat, 90. sn bitir; 3 tekrar.
+- [x] Olay zamanları, proxy logu, örnek kimlikleri ve başarısız istek sayısı; toparlanma süresinin hesaplanması.
 
 ### Meltem Can — IoT İletişimi, MQTT Güvenliği ve Senaryo (Görev 5, 9)
 - [x] Kampüs kullanım senaryosunun seçilmesi; iki sensörün sentetik veri dağılımı ve farkının tasarlanması.

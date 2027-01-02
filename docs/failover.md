@@ -4,7 +4,7 @@ Caddy, `portal.g12.test` adresinde yerel CA ile HTTPS sağlar.
 İstemci bağlantıyı CA sertifikasıyla doğrular. Caddy, istekleri
 round-robin politikasıyla `app1` ve `app2` arasında dağıtır.
 Her iki uygulamanın `/health` adresi iki saniyede bir kontrol edilir.
-Caddy ile uygulamalar arasındaki trafik HTTP kullanır.
+Caddy ile `app1` ve `app2` arasındaki bağlantılar HTTP kullanır ve bu bağlantılardaki trafik şifrelenmez.
 
 ## Deney ve sonuçlar
 
@@ -36,3 +36,10 @@ aralık 1,023 saniyeydi.
 
 app1 durdurma işlemi tamamlandıktan sonra ilk beş ardışık başarılı isteğin başladığı ana kadar geçen süre üç tekrarda sırasıyla yaklaşık 1,31 sn, 1,41 sn ve 0,33 sn olarak hesaplandı. Ortalama 1,02 sn, min–maks aralığı 0,33–1,41 sn oldu. Deney başlangıcının mutlak zaman damgası olay dosyasında bulunmadığı için başlangıç zamanı 10. saniyede gönderilen isteğin zaman damgasından tahmin edildi.
 
+
+## Kesinti grafiği ve özet tablo
+
+[Kesinti zaman grafiği](../results/figures/kesinti_zaman.png), üç tekrarda
+hangi saniyelerde isteklerin başarılı olduğunu gösterir.
+[Kesinti özet tablosu](../results/summary/kesinti_ozet.csv), her tekrarın
+istek sayısını, başarısız istek sayısını ve toparlanma süresini içerir.
