@@ -4,7 +4,7 @@ Caddy, `portal.g12.test` adresinde yerel CA ile HTTPS sağlar.
 İstemci bağlantıyı CA sertifikasıyla doğrular. Caddy, istekleri
 round-robin politikasıyla `app1` ve `app2` arasında dağıtır.
 Her iki uygulamanın `/health` adresi iki saniyede bir kontrol edilir.
-Caddy ile uygulamalar arasındaki trafik HTTP kullanır.
+Caddy ile `app1` ve `app2` arasındaki bağlantılar HTTP kullanır ve bu bağlantılardaki trafik şifrelenmez.
 
 ## Deney ve sonuçlar
 
