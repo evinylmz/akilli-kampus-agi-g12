@@ -32,6 +32,21 @@ publish() {
         ' sh "$2" "$3" "$4" "$6" "$7" 2>&1
 }
 
+# mosquitto_pub ad uyusmazliginda yalnizca "Protocol error" yazar; asil TLS nedenini Python gosterir.
+# tls_probe <dogrulanacak sunucu adi>  (her iki durumda da ayni broker adresine baglanir)
+tls_probe() {
+    docker exec -i g12-sensor1 python - "$1" <<'PY' 2>&1
+import socket, ssl, sys
+ctx = ssl.create_default_context(cafile="/etc/kampus-certs/mqtt-ca.crt")
+try:
+    with socket.create_connection(("10.77.20.10", 8883), timeout=5) as s, \
+            ctx.wrap_socket(s, server_hostname=sys.argv[1]) as t:
+        print("DOGRULANDI", t.version())
+except ssl.SSLCertVerificationError as e:
+    print("SERTIFIKA REDDEDILDI:", e.verify_message)
+PY
+}
+
 failures=0
 # check <aciklama> <beklenen: ok | hata metni (regex)> <publish argumanlari...>
 check() {
@@ -56,7 +71,8 @@ run_tests() {
     echo
 
     # Dinleyici tum testler boyunca acik kalir; reddedilen mesajlarin iletilmedigini de gosterir.
-    MQTT_PASS="$COLLECTOR_PASS" docker run -d --name "$LISTENER" --network g12_backend \
+    # -t: terminal yoksa mosquitto_sub ciktisini tamponlar ve "Subscribed" satiri gorunmez.
+    MQTT_PASS="$COLLECTOR_PASS" docker run -d -t --name "$LISTENER" --network g12_backend \
         --entrypoint sh -e MQTT_PASS -v "$ROOT_DIR/config/certs:/certs:ro" "$BROKER_IMAGE" -c '
             exec mosquitto_sub -d -v -V mqttv5 -q 1 -h broker -p 8883 --cafile /certs/mqtt-ca.crt \
                 -u collector -P "$MQTT_PASS" -t "campus/g12/#"' >/dev/null
@@ -85,14 +101,26 @@ run_tests() {
         g12_devices broker 8883 sensor1 "$SENSOR1_PASS" "$s2" "$RUN_ID-yasak-konu"
     check "Negatif: collector yayin yapar" "not authori[sz]ed" \
         g12_backend broker 8883 collector "$COLLECTOR_PASS" "$s1" "$RUN_ID-yasak-collector"
-    check "Negatif: sertifikada olmayan adla (IP) baglanti" "certificate|tls|ssl" \
+    check "Negatif: sertifikada olmayan adla (IP) baglanti" "certificate|tls|ssl|protocol error" \
         g12_devices 10.77.20.10 8883 sensor1 "$SENSOR1_PASS" "$s1" "$RUN_ID-yasak-ad"
+    local by_name by_ip
+    by_name="$(tls_probe broker)" || true
+    by_ip="$(tls_probe 10.77.20.10)" || true
+    echo "--- TLS ad dogrulamasi (ayni adres, farkli beklenen ad)"
+    echo "  ad=broker: $by_name"
+    echo "  ad=10.77.20.10: $by_ip"
+    if [[ "$by_name" == DOGRULANDI* && "$by_ip" == *"IP address mismatch"* ]]; then
+        echo "  [BASARILI] Ret nedeni sertifikadaki ad uyusmazligi."
+    else
+        echo "  [HATA] beklenen: broker dogrulanir, IP ad uyusmazligiyla reddedilir"
+        failures=$((failures + 1))
+    fi
     check "Negatif: sifresiz 1883 portu kapali" "refused" \
         g12_devices broker 1883 sensor1 "$SENSOR1_PASS" "$s1" "$RUN_ID-yasak-1883"
 
     sleep 1
     local received
-    received="$(docker logs "$LISTENER" 2>&1 | grep "^campus/g12/.*$RUN_ID" || true)"
+    received="$(docker logs "$LISTENER" 2>&1 | tr -d '\r' | grep "^campus/g12/.*$RUN_ID" || true)"
     echo "--- Collector'a ulasan test mesajlari"
     echo "${received:-<yok>}"
     if [[ "$(grep -c izinli <<< "$received")" -eq 2 ]] && ! grep -q yasak <<< "$received"; then

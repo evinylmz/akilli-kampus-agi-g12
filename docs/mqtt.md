@@ -71,5 +71,6 @@ Kurallar `config/mosquitto/aclfile` içindedir. Listede olmayan erişim reddedil
 
 Betik iki izinli yayını ve şu yasak durumları dener: yanlış parola, anonim bağlantı,
 başka sensörün konusuna yazma, collector'ın yayın yapması, IP ile bağlantı ve 1883 portu.
+IP testinde ret nedeninin sertifikadaki ad uyuşmazlığı olduğu ayrıca gösterilir.
 Collector hesabıyla açılan bir dinleyici, yalnızca izinli iki mesajın iletildiğini denetler.
 Çıktı `evidence/task5_mqtt_security.txt` dosyasına yazılır.

@@ -1,7 +1,7 @@
 # Rapor Bölüm 5 — MQTT Yetkilendirme Testleri
 
-> Taslak. "Bekliyor" yazan sonuçlar, testler Docker ortamında çalıştırılınca
-> `evidence/` altındaki çıktılardan doldurulacak.
+> Sonuçlar 2027-01-02 tarihli koşulardandır. Kanıtlar: `evidence/task5_mqtt_security.txt` ve
+> `evidence/task5_mqtt_data.csv`.
 
 ## 5.1 Güvenlik katmanları
 
@@ -30,25 +30,29 @@ dinleyici, reddedilen mesajların gerçekten iletilmediğini ayrıca gösterir.
 
 | # | Test | Beklenen | Gözlenen |
 | :--- | :--- | :--- | :--- |
-| 1 | `sensor1` kendi konusuna yazar | Kabul | **Bekliyor** |
-| 2 | `sensor2` kendi konusuna yazar | Kabul | **Bekliyor** |
-| 3 | Yanlış parola | Ret (`Not authorized`) | **Bekliyor** |
-| 4 | Anonim bağlantı | Ret | **Bekliyor** |
-| 5 | `sensor1`, `sensor2` konusuna yazar | Ret (ACL) | **Bekliyor** |
-| 6 | `collector` yayın yapar | Ret (ACL) | **Bekliyor** |
-| 7 | Sertifikada olmayan adla (IP) bağlantı | TLS hatası | **Bekliyor** |
-| 8 | Şifresiz 1883 portu | Bağlantı reddi | **Bekliyor** |
-| 9 | Collector'a ulaşan mesajlar | Yalnızca 1 ve 2 | **Bekliyor** |
+| 1 | `sensor1` kendi konusuna yazar | Kabul | Kabul edildi |
+| 2 | `sensor2` kendi konusuna yazar | Kabul | Kabul edildi |
+| 3 | Yanlış parola | Ret (`Not authorized`) | `Not authorized` |
+| 4 | Anonim bağlantı | Ret | `Not authorized` |
+| 5 | `sensor1`, `sensor2` konusuna yazar | Ret (ACL) | `Publish 1 failed: Not authorized` |
+| 6 | `collector` yayın yapar | Ret (ACL) | `Publish 1 failed: Not authorized` |
+| 7 | Sertifikada olmayan adla (IP) bağlantı | TLS hatası | `IP address mismatch`; aynı adreste `broker` adı TLS 1.3 ile doğrulandı |
+| 8 | Şifresiz 1883 portu | Bağlantı reddi | `Connection refused` |
+| 9 | Collector'a ulaşan mesajlar | Yalnızca 1 ve 2 | Yalnızca 1 ve 2 |
 
 ## 5.3 Veri toplama
 
 `scripts/mqtt_run.sh` iki sensörü aynı anda çalıştırır; her biri saniyede bir, toplam 65 mesaj
 yollar. Collector alınma zamanını ekleyerek CSV'ye yazar.
 
-| Sensör | Üretilen | Benzersiz alınan | Yinelenen |
-| :--- | :--- | :--- | :--- |
-| `sensor1` | 65 | **Bekliyor** | **Bekliyor** |
-| `sensor2` | 65 | **Bekliyor** | **Bekliyor** |
+| Sensör | Üretilen | Benzersiz alınan | Yinelenen | Süre (sn) | Medyan gecikme (ms) | p95 gecikme (ms) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `sensor1` | 65 | 65 | 0 | 64,0 | 1,72 | 2,75 |
+| `sensor2` | 65 | 65 | 0 | 64,0 | 2,07 | 2,44 |
+
+Koşu P0 profilinde (ağ bozması yok) ve QoS 1 ile yapılmıştır. Süre, ilk ve son mesajın
+gönderilme zamanları arasındaki farktır. Bu tek koşu işlevi doğrular; profil ve QoS
+karşılaştırması Görev 6 ölçümlerinde yapılır.
 
 ## 5.4 Sınırlılıklar
 

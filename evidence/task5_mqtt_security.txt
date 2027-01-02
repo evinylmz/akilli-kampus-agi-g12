@@ -1,0 +1,40 @@
+=== Grup 12 - Gorev 5 MQTT TLS, Kimlik ve ACL Testleri ===
+Kayit zamani (UTC): 2027-01-02T11:11:42Z
+Kosu kimligi: t20270102T111142Z
+
+--- Pozitif: sensor1 kendi konusuna yazar
+  cikis kodu: 0; cikti: <bos>
+  [BASARILI]
+--- Pozitif: sensor2 kendi konusuna yazar
+  cikis kodu: 0; cikti: <bos>
+  [BASARILI]
+--- Negatif: yanlis parola
+  cikis kodu: 135; cikti: Connection error: Not authorized
+Error: A network protocol error occurred when communicating with the broker.
+  [BASARILI - ENGELLENDI]
+--- Negatif: anonim baglanti
+  cikis kodu: 135; cikti: Connection error: Not authorized
+Error: A network protocol error occurred when communicating with the broker.
+  [BASARILI - ENGELLENDI]
+--- Negatif: sensor1, sensor2 konusuna yazar
+  cikis kodu: 0; cikti: Warning: Publish 1 failed: Not authorized.
+  [BASARILI - ENGELLENDI]
+--- Negatif: collector yayin yapar
+  cikis kodu: 0; cikti: Warning: Publish 1 failed: Not authorized.
+  [BASARILI - ENGELLENDI]
+--- Negatif: sertifikada olmayan adla (IP) baglanti
+  cikis kodu: 14; cikti: Error: Protocol error
+  [BASARILI - ENGELLENDI]
+--- TLS ad dogrulamasi (ayni adres, farkli beklenen ad)
+  ad=broker: DOGRULANDI TLSv1.3
+  ad=10.77.20.10: SERTIFIKA REDDEDILDI: IP address mismatch, certificate is not valid for '10.77.20.10'.
+  [BASARILI] Ret nedeni sertifikadaki ad uyusmazligi.
+--- Negatif: sifresiz 1883 portu kapali
+  cikis kodu: 1; cikti: Error: Connection refused
+  [BASARILI - ENGELLENDI]
+--- Collector'a ulasan test mesajlari
+campus/g12/sensor1/test t20270102T111142Z-izinli-1
+campus/g12/sensor2/test t20270102T111142Z-izinli-2
+  [BASARILI] Yalnizca izinli iki mesaj iletildi.
+
+SONUC: basarisiz kontrol sayisi = 0
